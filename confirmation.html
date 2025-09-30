@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Confirmation</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+<body>
+    <nav class="navbar">
+  <div class="navbar-container">
+    <a href="index.html" class="logo">Dance Academy</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="confirmation.html">Lessons</a></li>
+      <li><a href="progress.html">Progress</a></li> <!-- ✅ this one -->
+    </ul>
+  </div>
+</nav>
+
+
+
+  <div class="header-image">
+    <img src="https://uniquedance.co.za/wp-content/uploads/2019/11/44193185_10155725351868053_1045493708130091008_o.jpg" alt="Dance Academy Banner" />
+  </div>
+
+  <h1>Registration Successful!</h1>
+
+  <div class="profile-card">
+    <div id="userInfo"></div>
+
+    <h2>Add Dance Lessons to Your Plan</h2>
+    <form id="lessonForm">
+        <button type="button" id="selectAllBtn">Select All Lessons</button>
+      <label>
+        <input type="checkbox" name="lessons" value="Hip Hop" /> Hip Hop
+      </label>
+      <label>
+        <input type="checkbox" name="lessons" value="Ballet" /> Ballet
+      </label>
+      <label>
+        <input type="checkbox" name="lessons" value="Salsa" /> Salsa
+      </label>
+      <label>
+        <input type="checkbox" name="lessons" value="Contemporary" /> Contemporary
+      </label>
+      <label>
+        <input type="checkbox" name="lessons" value="Breakdance" /> Breakdance
+      </label>
+      <label>
+        <input type="checkbox" name="lessons" value="Breakdance" /> Boombaya!!
+      </label>
+
+      <button type="submit">Add to Lesson Plan</button>
+    </form>
+
+    <div id="lessonOutput"></div>
+  </div>
+
+  <footer>
+    <div class="footer-image">
+      <img src="https://uniquedance.co.za/wp-content/uploads/2019/11/44193185_10155725351868053_1045493708130091008_o.jpg" alt="Dance Academy Footer Image" />
+    </div>
+    <p>&copy; 2025 Dance Academy. All rights reserved.</p>
+  </footer>
+
+  <script src="confirmation.js"></script>
+</body>
+</html>

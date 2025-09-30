@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Dance Progress</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo">Dance Academy</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="confirmation.html">Lessons</a></li>
+        <li><a href="progress.html">Progress</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header Image -->
+  <div class="header-image">
+    <img src="https://uniquedance.co.za/wp-content/uploads/2019/11/44193185_10155725351868053_1045493708130091008_o.jpg" alt="Header" />
+  </div>
+
+  <section class="chat-section" >
+  <h2>💬 Dance Wall – Ask or Share!</h2>
+  <div id="chatBox" class="chat-box"></div>
+
+  <form id="chatForm">
+    <input type="text" id="chatInput" placeholder="Type your message..." required />
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+
+  <div class="progress-layout">
+  <!-- Sidebar -->
+  <aside class="lesson-sidebar">
+    <h3>Available Lessons</h3>
+    <ul id="lessonList"></ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="lesson-main">
+    <h2 id="selectedLessonTitle">Choose a lesson</h2>
+    <p id="selectedLessonDetails">Click a lesson on the left to begin.</p>
+    <div id="videoContainer" style="margin-top: 20px;"></div>
+  </main>
+</div>
+
+
+  <div class="profile-card">
+    <h2>Your Progress</h2>
+    <div id="progressInfo"></div>
+  </div>
+
+    <!-- Footer -->
+  <footer>
+    <div class="footer-image">
+      <img src="https://uniquedance.co.za/wp-content/uploads/2019/11/44193185_10155725351868053_1045493708130091008_o.jpg" alt="Footer" />
+    </div>
+    <p>&copy; 2025 Dance Academy. All rights reserved.</p>
+  </footer>
+
+  <!-- Load external JS -->
+  <script src="progress.js"></script>
+
+  <!-- Chat logic -->
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chatBox = document.getElementById("chatBox");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+
+  const regData = JSON.parse(localStorage.getItem("registrationData"));
+  const userName = regData?.fullName || "Anonymous";
+
+  const storedMessages = JSON.parse(localStorage.getItem("chatMessages")) || [];
+
+  // Render old messages
+  storedMessages.forEach(msg => {
+    const p = document.createElement("p");
+    p.innerHTML = `<strong>${msg.name}:</strong> ${msg.text}`;
+    chatBox.appendChild(p);
+  });
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const msgText = chatInput.value.trim();
+    if (!msgText) return;
+
+    const message = { name: userName, text: msgText };
+    storedMessages.push(message);
+    localStorage.setItem("chatMessages", JSON.stringify(storedMessages));
+
+    const p = document.createElement("p");
+    p.innerHTML = `<strong>${message.name}:</strong> ${message.text}`;
+    chatBox.appendChild(p);
+
+    // --- SEND TO FORMSPREE ---
+    fetch("https://formspree.io/f/mqayqwan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: userName,
+        message: msgText
+      })
+    }).then(res => {
+      if (res.ok) {
+        console.log("Message sent to Formspree!");
+      } else {
+        console.error("Error sending message.");
+      }
+    }).catch(err => console.error("Fetch error:", err));
+
+    // Clear input
+    chatInput.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+});
+</script>
+
+</body>
+</html>
